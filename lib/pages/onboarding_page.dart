@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:qevent/pages/login_pages.dart';
+import 'package:qevent/routes/app_route.dart';
 import 'package:qevent/widget/button_widget.dart';
 
 class OnboardingPage extends StatefulWidget {
-  const new({super.key});
+  const OnboardingPage({super.key});
 
   @override
   State<OnboardingPage> createState() => _OnboardingPageState();
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-  //Variables
+  // Variables
   final PageController pageController = PageController();
   int currentIndex = 0;
 
-  final _gap = SizedBox(height: 16);
+  final _gap = const SizedBox(height: 16);
 
-  //Data
+  // Data
   final List<String> titles = [
     "Find your people.",
     "Discover events.",
@@ -25,12 +26,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   final List<String> descriptions = [
     "Discover experiences you love. Register in a few taps and make your next plan a great one.",
-    "Browse through hundreds of events happening around you, From tech to music , we have it all.",
-    "Meet like-minded indicuals and build your network at the best college events.",
+    "Browse through hundreds of events happening around you. From tech to music, we have it all.",
+    "Meet like-minded individuals and build your network at the best college events.",
   ];
-  // List of Images
-  final List<String> image = [
-    "assets/image/onboarding_1qr.jpeg",
+
+  // Images
+  final List<String> images = [
+   "assets/image/onboarding_1qr.jpeg",
     "assets/image/onboarding_2qr.jpeg",
     "assets/image/onboarding_3qr.jpeg",
   ];
@@ -41,12 +43,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
     super.dispose();
   }
 
-  // Navigation
   void goToLogin() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => LoginPages()),
-    );
+    Navigator.pushReplacementNamed(context, AppRoute.loginRoute);
   }
 
   @override
@@ -55,10 +53,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              //Skip Button
+              // Skip Button
               Align(
                 alignment: Alignment.topRight,
                 child: TextButton(
@@ -66,6 +64,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   child: Text(
                     "Skip",
                     style: TextStyle(
+                      fontFamily: 'OpenSans',
                       color: Colors.blue,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -77,24 +76,44 @@ class _OnboardingPageState extends State<OnboardingPage> {
               _gap,
               _gap,
 
-              //PageView
+              // PageView
               Expanded(
                 child: PageView.builder(
-                  controller:pageController,
-                  onPageChanged:(idx){
+                  controller: pageController,
+                  onPageChanged: (idx) {
                     setState(() {
                       currentIndex = idx;
                     });
                   },
                   itemCount: titles.length,
-                  itemBuilder: (context, idx){
+                  itemBuilder: (context, idx) {
                     return Column(
-                      children:[
-                        //Image
-                        Image.asset(image[idx],height:340),
+                      children: [
+                        // Image
+                        Image.asset(
+                          images[idx],
+                          height: 340,
+                          errorBuilder: (context, error, stackTrace) => const SizedBox(
+                            height: 340,
+                            child: Icon(Icons.image, size: 80, color: Colors.grey),
+                          ),
+                        ),
 
                         _gap,
                         _gap,
+                        _gap,
+
+                        Text(
+                          titles[idx],
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'OpenSans',
+                            fontSize: 28,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+
                         _gap,
 
                         Text(
@@ -115,26 +134,25 @@ class _OnboardingPageState extends State<OnboardingPage> {
               // Dots
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: 
-                List.generate(
-                  titles.length, (idx) => buildDot(idx)),
+                children: List.generate(
+                  titles.length,
+                  (idx) => buildDot(idx),
+                ),
               ),
 
               _gap,
-              _gap, 
+              _gap,
 
-              // Next Button
+              // Get Started button
               ButtonWidget(
-                text: currentIndex == titles.length - 1
-                    ? "Get Started"
-                    : "Next",
+                text: currentIndex == titles.length - 1 ? "Get Started" : "Next",
                 icon: Icons.arrow_forward,
                 onPressed: () {
                   if (currentIndex == titles.length - 1) {
                     goToLogin();
                   } else {
                     pageController.nextPage(
-                      duration: Duration(milliseconds: 300),
+                      duration: const Duration(milliseconds: 300),
                       curve: Curves.easeIn,
                     );
                   }
@@ -147,15 +165,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
     );
   }
 
- Widget buildDot(int idx){
-  return AnimatedContainer(
-    duration: Duration(milliseconds:200),
-    margin :EdgeInsets.only(right:8),
-    height :8,
-    width:currentIndex ==idx?20:8,
-    decoration: BoxDecoration(
-      color:currentIndex ==idx? Colors.blue: Colors.grey[3000],
-      borderRadius:BorderRadius.circular(4),),
-  );
- }
+  // Dot Indicator
+  Widget buildDot(int idx) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      margin: const EdgeInsets.only(right: 8),
+      height: 8,
+      width: currentIndex == idx ? 20 : 8,
+      decoration: BoxDecoration(
+        color: currentIndex == idx ? Colors.blue : Colors.grey[300],
+        borderRadius: BorderRadius.circular(4),
+      ),
+    );
+  }
 }

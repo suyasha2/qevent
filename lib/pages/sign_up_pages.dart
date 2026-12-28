@@ -1,11 +1,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:qevent/pages/login_pages.dart';
+import 'package:qevent/routes/app_route.dart';
 import 'package:qevent/widget/button_widget.dart';
 import 'package:qevent/widget/textfield_widget.dart';
 
 class SignupPage extends StatefulWidget {
-  const new({super.key});
+  const SignupPage({super.key});
 
   @override
   State<SignupPage> createState() => _SignupPageState();
@@ -24,7 +25,7 @@ class _SignupPageState extends State<SignupPage> {
   bool isConfirmObscure = true;
   bool isAgree = false;
 
-  final _gap = SizedBox(height: 16);
+  final _gap = const SizedBox(height: 16);
 
   // Validation
   String? validateName(String? value) {
@@ -71,22 +72,17 @@ class _SignupPageState extends State<SignupPage> {
     return null;
   }
 
-  // Signup Logic
   void signup() {
     if (!_globalKey.currentState!.validate()) return;
 
     if (!isAgree) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please agree to the Terms of Service")),
+        const SnackBar(content: Text("Please agree to the Terms of Service")),
       );
       return;
     }
 
-    // Navigate to Login page after success
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => LoginPages()),
-    );
+    Navigator.pushReplacementNamed(context, AppRoute.loginRoute);
   }
 
   @override
@@ -102,42 +98,41 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFF8F9FA),
+      backgroundColor: const Color(0xFFF8F9FA),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Form(
             key: _globalKey,
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-                  // Header Text
                   Text(
                     "NEW TO QEVENT?",
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2563EB),
+                      color: const Color(0xFF2563EB),
                       letterSpacing: 1,
                     ),
                   ),
-                  
-                  SizedBox(height: 8),
+
+                  const SizedBox(height: 8),
 
                   Text(
                     "Create your account",
                     style: TextStyle(
+                      fontFamily: 'OpenSans',       
                       fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E293B),
+                      fontWeight: FontWeight.bold,   
+                      color: const Color(0xFF1E293B),
                     ),
                   ),
 
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
                   Text(
                     "A few details. A whole world of experiences.",
@@ -147,15 +142,15 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ),
 
-                  SizedBox(height: 32),
+                  const SizedBox(height: 32),
 
                   // Full Name Field
                   TextFieldWidget(
                     controller: nameController,
                     labelText: "Full name *",
-                    hintText: "Suyasha Neupane",
+                    hintText: "Enter your name",
                     errorText: "Full name cannot be empty",
-                    suffixIcon: Icon(Icons.person_outline, color: Colors.grey),
+                    suffixIcon: const Icon(Icons.person_outline, color: Colors.grey),
                   ),
 
                   _gap,
@@ -164,10 +159,10 @@ class _SignupPageState extends State<SignupPage> {
                   TextFieldWidget(
                     controller: emailController,
                     labelText: "Email address *",
-                    hintText: "suyasha@gmail.com",
+                    hintText: "Enter your email address ",
                     errorText: "Email cannot be empty",
                     keyboardType: TextInputType.emailAddress,
-                    suffixIcon: Icon(Icons.email_outlined, color: Colors.grey),
+                    suffixIcon: const Icon(Icons.email_outlined, color: Colors.grey),
                   ),
 
                   _gap,
@@ -176,10 +171,10 @@ class _SignupPageState extends State<SignupPage> {
                   TextFieldWidget(
                     controller: phoneController,
                     labelText: "Phone number *",
-                    hintText: "+977 9800000000",
+                    hintText: "Enter your mobile number",
                     errorText: "Phone number cannot be empty",
                     keyboardType: TextInputType.phone,
-                    suffixIcon: Icon(Icons.phone_outlined, color: Colors.grey),
+                    suffixIcon: const Icon(Icons.phone_outlined, color: Colors.grey),
                   ),
 
                   _gap,
@@ -188,7 +183,7 @@ class _SignupPageState extends State<SignupPage> {
                   TextFieldWidget(
                     controller: passwordController,
                     labelText: "Password *",
-                    hintText: "**********",
+                    hintText: "****",
                     errorText: "Password cannot be empty",
                     isObscure: isObscure,
                     suffixIcon: IconButton(
@@ -204,9 +199,8 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ),
 
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
-                  // Password Hint Text
                   Text(
                     "Use 8+ characters, a number and an uppercase letter.",
                     style: TextStyle(
@@ -221,7 +215,7 @@ class _SignupPageState extends State<SignupPage> {
                   TextFieldWidget(
                     controller: confirmPasswordController,
                     labelText: "Confirm password *",
-                    hintText: "**********",
+                    hintText: "****",
                     errorText: "Confirm password cannot be empty",
                     isObscure: isConfirmObscure,
                     suffixIcon: IconButton(
@@ -248,7 +242,7 @@ class _SignupPageState extends State<SignupPage> {
                         width: 24,
                         child: Checkbox(
                           value: isAgree,
-                          activeColor: Color(0xFF2563EB),
+                          activeColor: const Color(0xFF2563EB),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4),
                           ),
@@ -259,7 +253,7 @@ class _SignupPageState extends State<SignupPage> {
                           },
                         ),
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           "I agree to the Terms of Service and Privacy Policy.",
@@ -269,7 +263,7 @@ class _SignupPageState extends State<SignupPage> {
                     ],
                   ),
 
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
 
                   // Create Account Button
                   ButtonWidget(
@@ -278,9 +272,8 @@ class _SignupPageState extends State<SignupPage> {
                     onPressed: signup,
                   ),
 
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
 
-                  // Login Link
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -290,12 +283,10 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(builder: (context) => LoginPages()),
-                          );
+                          Navigator.pushReplacementNamed(
+                              context, AppRoute.loginRoute);
                         },
-                        child: Text(
+                        child: const Text(
                           "Log in",
                           style: TextStyle(
                             color: Color(0xFF2563EB),
@@ -306,7 +297,7 @@ class _SignupPageState extends State<SignupPage> {
                     ],
                   ),
 
-                  SizedBox(height: 40),
+                  const SizedBox(height: 40),
                 ],
               ),
             ),

@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:qevent/pages/sign_up_pages.dart';
+import 'package:qevent/routes/app_route.dart';
 import 'package:qevent/widget/button_widget.dart';
 import 'package:qevent/widget/textfield_widget.dart';
 
-class LoginPages extends StatefulWidget {
-  const new({super.key});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
-    @override
-  State<LoginPages> createState() => _LoginPageState();
+  @override
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPages> {
+class _LoginPageState extends State<LoginPage> {
   // Variables & Controllers
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -19,7 +20,7 @@ class _LoginPageState extends State<LoginPages> {
   bool isObscure = true;
   bool isRemember = false;
 
-  final _gap = SizedBox(height: 16);
+  final _gap = const SizedBox(height: 16);
 
   // Validation
   String? validateEmail(String? value) {
@@ -42,14 +43,9 @@ class _LoginPageState extends State<LoginPages> {
     return null;
   }
 
-  // Login Logic
   void login() {
     if (!_globalKey.currentState!.validate()) return;
-
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => DashboardPage()),
-    );
+    Navigator.pushReplacementNamed(context, AppRoute.homeRoute);
   }
 
   @override
@@ -62,41 +58,41 @@ class _LoginPageState extends State<LoginPages> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFF8F9FA),
+      backgroundColor: const Color(0xFFF8F9FA),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Form(
             key: _globalKey,
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-                  // Header Text
                   Text(
                     "WELCOME BACK TO QEVENT",
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2563EB),
+                      color: const Color(0xFF2563EB),
                       letterSpacing: 1,
                     ),
                   ),
 
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
                   Text(
                     "Log in to QEvent",
                     style: TextStyle(
+                      fontFamily: 'OpenSans',      
                       fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E293B),
+                      fontWeight: FontWeight.bold,  
+                      color: const Color(0xFF1E293B),
                     ),
                   ),
 
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
 
                   Text(
                     "Pick up where you left off.",
@@ -106,13 +102,13 @@ class _LoginPageState extends State<LoginPages> {
                     ),
                   ),
 
-                  SizedBox(height: 40),
+                  const SizedBox(height: 40),
 
                   // Email Field
                   TextFieldWidget(
                     controller: emailController,
                     labelText: "Email address",
-                    hintText: "",
+                    hintText: "Enter your email address",
                     errorText: "Email cannot be empty",
                     keyboardType: TextInputType.emailAddress,
                     suffixIcon: Icon(Icons.email_outlined, color: Colors.grey),
@@ -124,7 +120,7 @@ class _LoginPageState extends State<LoginPages> {
                   TextFieldWidget(
                     controller: passwordController,
                     labelText: "Password",
-                    hintText: "",
+                    hintText: "****",
                     errorText: "Password cannot be empty",
                     isObscure: isObscure,
                     suffixIcon: IconButton(
@@ -153,7 +149,7 @@ class _LoginPageState extends State<LoginPages> {
                             width: 24,
                             child: Checkbox(
                               value: isRemember,
-                              activeColor: Color(0xFF2563EB),
+                              activeColor: const Color(0xFF2563EB),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(4),
                               ),
@@ -164,7 +160,7 @@ class _LoginPageState extends State<LoginPages> {
                               },
                             ),
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Text(
                             "Remember me",
                             style: TextStyle(color: Colors.grey[700]),
@@ -173,7 +169,7 @@ class _LoginPageState extends State<LoginPages> {
                       ),
                       TextButton(
                         onPressed: () {},
-                        child: Text(
+                        child: const Text(
                           "Forgot password?",
                           style: TextStyle(
                             color: Color(0xFF2563EB),
@@ -193,7 +189,7 @@ class _LoginPageState extends State<LoginPages> {
                     onPressed: login,
                   ),
 
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
 
                   // Create Account
                   Row(
@@ -205,14 +201,10 @@ class _LoginPageState extends State<LoginPages> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => SignupPage(),
-                            ),
-                          );
+                          Navigator.pushReplacementNamed(
+                              context, AppRoute.registerRoute);
                         },
-                        child: Text(
+                        child: const Text(
                           "Create an account",
                           style: TextStyle(
                             color: Color(0xFF2563EB),
@@ -223,12 +215,12 @@ class _LoginPageState extends State<LoginPages> {
                     ],
                   ),
 
-                  SizedBox(height: 80),
+                  const SizedBox(height: 80),
 
                   // Footer
                   Center(
                     child: Column(
-                      children: [
+                      children: const [
                         Text(
                           "Secure and private, always.",
                           style: TextStyle(fontSize: 12, color: Colors.grey),
@@ -247,19 +239,6 @@ class _LoginPageState extends State<LoginPages> {
           ),
         ),
       ),
-    );
-  }
-}
-
-// Temporary DashboardPage for navigation
-class DashboardPage extends StatelessWidget {
-  const new({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Dashboard")),
-      body: Center(child: Text("Dashboard Page")),
     );
   }
 }
