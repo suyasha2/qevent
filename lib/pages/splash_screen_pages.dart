@@ -1,8 +1,6 @@
-
 import 'package:flutter/material.dart';
-import 'package:qevent/routes/app_route.dart';
-import 'package:qevent/widget/logo_widget.dart';
 import 'package:qevent/pages/onboarding_page.dart';
+import 'package:qevent/theme/theme_data.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -18,7 +16,10 @@ class _SplashPageState extends State<SplashPage> {
 
     Future.delayed(const Duration(seconds: 3), () {
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, AppRoute.onboardingRoute);
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const OnboardingPage()),
+      );
     });
   }
 
@@ -32,25 +33,23 @@ class _SplashPageState extends State<SplashPage> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // App Logo
               Image.asset(
-                "assets/image/QEvent logo.png",
+                'assets/image/QEvent logo.png',
                 height: 150,
-                errorBuilder: (context, error, stackTrace) => const Icon(
+                errorBuilder: (_, __, ___) => const Icon(
                   Icons.event,
                   size: 100,
-                  color: Color(0xFF2563EB),
+                  color: AppTheme.primaryBlue,
                 ),
               ),
               const SizedBox(height: 24),
-
               Text(
-                "Your next great moment starts here.",
+                'Your next great moment starts here.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.grey[600],
-                ),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: 18,
+                      color: Colors.grey[600],
+                    ),
               ),
             ],
           ),
