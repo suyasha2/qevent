@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:qevent/pages/splash_screen_pages.dart';
+import 'package:qevent/theme/theme_data.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class App extends StatelessWidget {
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SplashPage(),
+      title: 'QEvent',
+      theme: AppTheme.getApplicationTheme(),
+      home: const SplashPage(),
     );
   }
 }

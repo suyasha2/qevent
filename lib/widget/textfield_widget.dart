@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class TextFieldWidget extends StatefulWidget {
-  const new({
+  const TextFieldWidget({
     super.key,
     required this.controller,
     required this.labelText,
@@ -24,39 +24,38 @@ class TextFieldWidget extends StatefulWidget {
   State<TextFieldWidget> createState() => _TextFieldWidgetState();
 }
 
-class _TextFieldWidgetState extends State<TextFieldWidget>{
+class _TextFieldWidgetState extends State<TextFieldWidget> {
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
       keyboardType: widget.keyboardType,
       obscureText: widget.isObscure,
-      decoration:InputDecoration(
-        labelText :widget.labelText,
-        hintText:widget.hintText,
+      decoration: InputDecoration(
+        labelText: widget.labelText,
+        hintText: widget.hintText,
         filled: true,
-        fillColor:Colors.white,
+        fillColor: Colors.white,
         suffixIcon: widget.suffixIcon,
-        border:OutlineInputBorder(
-          borderRadius:BorderRadius.circular(12),
-          borderSide: BorderSide(color:Colors.grey.shade300),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.grey.shade300),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius:BorderRadius.circular(12),
-          borderSide: BorderSide(color:Colors.grey.shade300)
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.grey.shade300),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide:BorderSide(color:Color(0xFF2563EB)),
-          ),
+          borderSide: const BorderSide(color: Color(0xFF2563EB)),
+        ),
       ),
-      validator:(value){
-        if(value ==null || value.trim().isEmpty){
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
           return widget.errorText;
         }
         return null;
-      }
-
+      },
     );
   }
 }
