@@ -13,15 +13,10 @@ class _DashboardPageState extends State<DashboardPage> {
   int selectedCategoryIndex = 0;
   final TextEditingController searchController = TextEditingController();
 
-  final List<String> categories = [
-    'All events',
-    'Tech',
-    'Music',
-    'Workshops',
-  ];
+  final List<String> categories = ['All events', 'Tech', 'Music', 'Workshops'];
 
   final List<_EventItem> events = [
-    _EventItem(
+    const _EventItem(
       badgeDate: 'MAY 25',
       tags: 'INNOVATION · TECHNOLOGY · FUTURE',
       title: 'Tech Softwarica 2026',
@@ -30,9 +25,8 @@ class _DashboardPageState extends State<DashboardPage> {
       isFree: false,
       category: 'Tech',
       imagePath: 'assets/image/tech_softwarica.jpg',
-      fallbackIcon: Icons.hub,
     ),
-    _EventItem(
+    const _EventItem(
       badgeDate: 'NOV 25',
       tags: 'IDEA · CODE · INNOVATION',
       title: 'Code Fest 2026',
@@ -41,7 +35,6 @@ class _DashboardPageState extends State<DashboardPage> {
       isFree: true,
       category: 'Workshops',
       imagePath: 'assets/image/code_fest.jpg',
-      fallbackIcon: Icons.code,
     ),
   ];
 
@@ -54,9 +47,11 @@ class _DashboardPageState extends State<DashboardPage> {
   List<_EventItem> get filteredEvents {
     final query = searchController.text.trim().toLowerCase();
     return events.where((item) {
-      final matchesCategory = selectedCategoryIndex == 0 ||
+      final matchesCategory =
+          selectedCategoryIndex == 0 ||
           item.category == categories[selectedCategoryIndex];
-      final matchesQuery = query.isEmpty ||
+      final matchesQuery =
+          query.isEmpty ||
           item.title.toLowerCase().contains(query) ||
           item.tags.toLowerCase().contains(query);
       return matchesCategory && matchesQuery;
@@ -80,10 +75,7 @@ class _DashboardPageState extends State<DashboardPage> {
               title: 'Updates',
               icon: Icons.notifications_outlined,
             ),
-            const _PlaceholderTab(
-              title: 'Profile',
-              icon: Icons.person_outline,
-            ),
+            const _PlaceholderTab(title: 'Profile', icon: Icons.person_outline),
           ],
         ),
       ),
@@ -93,7 +85,10 @@ class _DashboardPageState extends State<DashboardPage> {
         type: BottomNavigationBarType.fixed,
         selectedItemColor: AppTheme.primaryBlue,
         unselectedItemColor: const Color(0xFF64748B),
-        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
+        selectedLabelStyle: const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 12,
+        ),
         unselectedLabelStyle: const TextStyle(fontSize: 12),
         items: const [
           BottomNavigationBarItem(
@@ -137,7 +132,11 @@ class _DashboardPageState extends State<DashboardPage> {
                 height: 36,
                 errorBuilder: (_, __, ___) => const Row(
                   children: [
-                    Icon(Icons.qr_code_scanner, color: AppTheme.primaryBlue, size: 28),
+                    Icon(
+                      Icons.qr_code_scanner,
+                      color: AppTheme.primaryBlue,
+                      size: 28,
+                    ),
                     SizedBox(width: 6),
                     Text(
                       'QEvent',
@@ -152,7 +151,10 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
               IconButton(
                 onPressed: () {},
-                icon: const Icon(Icons.notifications_none, color: AppTheme.darkSlate),
+                icon: const Icon(
+                  Icons.notifications_none,
+                  color: AppTheme.darkSlate,
+                ),
               ),
             ],
           ),
@@ -206,7 +208,8 @@ class _DashboardPageState extends State<DashboardPage> {
                 return ChoiceChip(
                   label: Text(categories[index]),
                   selected: isSelected,
-                  onSelected: (_) => setState(() => selectedCategoryIndex = index),
+                  onSelected: (_) =>
+                      setState(() => selectedCategoryIndex = index),
                   selectedColor: AppTheme.primaryBlue,
                   backgroundColor: Colors.white,
                   labelStyle: TextStyle(
@@ -217,7 +220,9 @@ class _DashboardPageState extends State<DashboardPage> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                     side: BorderSide(
-                      color: isSelected ? AppTheme.primaryBlue : const Color(0xFFE2E8F0),
+                      color: isSelected
+                          ? AppTheme.primaryBlue
+                          : const Color(0xFFE2E8F0),
                     ),
                   ),
                 );
@@ -282,7 +287,9 @@ class _EventCard extends StatelessWidget {
           Stack(
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(18),
+                ),
                 child: Image.asset(
                   item.imagePath,
                   height: 190,
@@ -291,10 +298,7 @@ class _EventCard extends StatelessWidget {
                   errorBuilder: (_, __, ___) => Container(
                     height: 190,
                     width: double.infinity,
-                    color: item.isFree
-                        ? const Color(0xFF0F766E)
-                        : const Color(0xFF1E3A8A),
-                    child: Icon(item.fallbackIcon, size: 64, color: Colors.white70),
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -302,10 +306,14 @@ class _EventCard extends StatelessWidget {
                 top: 12,
                 left: 12,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
                   ),
                   child: Text(
                     item.badgeDate,
@@ -392,7 +400,6 @@ class _EventItem {
   final bool isFree;
   final String category;
   final String imagePath;
-  final IconData fallbackIcon;
 
   const _EventItem({
     required this.badgeDate,
@@ -403,7 +410,6 @@ class _EventItem {
     required this.isFree,
     required this.category,
     required this.imagePath,
-    required this.fallbackIcon,
   });
 }
 
